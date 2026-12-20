@@ -22,7 +22,7 @@ export function Header({ collapsed, onToggleSidebar, onMobileMenu }: { collapsed
           <kbd>⌘ K</kbd>
         </label>
         <button className="icon-button" aria-label="Notifications"><Bell size={19} /><i /></button>
-        <button className="profile-button"><span className="avatar small">AR</span><span className="profile-name">Reetam Guria</span></button>
+        <button className="profile-button"><span className="avatar small">RG</span><span className="profile-name">Reetam Guria</span></button>
       </div>
     </header>
   )

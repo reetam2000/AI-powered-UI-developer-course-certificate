@@ -27,7 +27,7 @@ export function Sidebar({ collapsed, mobileOpen, onMobileClose }: { collapsed: b
         ))}
       </nav>
       <div className="sidebar-user">
-        <div className="avatar">AR</div>
+        <div className="avatar">RG</div>
         {!collapsed && (
           <div className="user-copy">
             <strong>Reetam Guria</strong>
