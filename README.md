@@ -40,14 +40,14 @@ products, inspect details and try a product-context Copilot interface.
 
 ## Technology stack
 
-| Area | Technology |
-| --- | --- |
-| UI | React 19, TypeScript, Vite |
-| Routing | React Router |
-| Server state and HTTP | TanStack Query, Axios |
-| Styling and visuals | CSS, Tailwind CSS Vite plugin, Lucide icons, Recharts |
-| Testing | Vitest, React Testing Library, jsdom, Playwright |
-| Linting | Oxlint |
+| Area                  | Technology                                            |
+| --------------------- | ----------------------------------------------------- |
+| UI                    | React 19, TypeScript, Vite                            |
+| Routing               | React Router                                          |
+| Server state and HTTP | TanStack Query, Axios                                 |
+| Styling and visuals   | CSS, Tailwind CSS Vite plugin, Lucide icons, Recharts |
+| Testing               | Vitest, React Testing Library, jsdom, Playwright      |
+| Linting               | Oxlint                                                |
 
 ## Setup
 
@@ -85,7 +85,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Playwright starts a development server on port 4173 and intercepts the catalog
+Playwright starts a development server on port 5173 and intercepts the catalog
 API with fixtures; these tests do not verify the live API or production bundle.
 Run `npm run build` separately to check the production build.
 
@@ -131,25 +131,75 @@ e2e/                   Playwright workflow tests
 
 ## Routes
 
-| Route | Purpose |
-| --- | --- |
-| `/` | Redirect to the dashboard |
-| `/dashboard` | Catalog summary and charts |
-| `/products` | Searchable, filterable catalog |
-| `/products/:id` | Product details and reviews |
-| `/products/:id/copilot` | Product-specific demo chat |
-| `/copilot` | Product selection for Copilot |
-| `/categories` | Category navigation |
-| `/settings` | Demo workspace settings |
+| Route                   | Purpose                        |
+| ----------------------- | ------------------------------ |
+| `/`                     | Redirect to the dashboard      |
+| `/dashboard`            | Catalog summary and charts     |
+| `/products`             | Searchable, filterable catalog |
+| `/products/:id`         | Product details and reviews    |
+| `/products/:id/copilot` | Product-specific demo chat     |
+| `/copilot`              | Product selection for Copilot  |
+| `/categories`           | Category navigation            |
+| `/settings`             | Demo workspace settings        |
 
 Unmatched routes display a not-found page.
 
 ## Presentation
 
 The [project presentation](./ProductIQ-Presentation.pptx) covers the design,
-architecture, Copilot demo and development workflow. It includes placeholders
-for screenshots.
+architecture, Copilot demo and development workflow.
 
 ## Deployment
 
-Deployment instructions will be added later.
+The project is configured to deploy to Vercel using the GitHub Actions workflow
+in [`.github/workflows/vercel.yml`](./.github/workflows/vercel.yml).
+
+### Deploy manually with Vercel
+
+1. Install and authenticate the Vercel CLI:
+
+   ```bash
+   npm install --global vercel@latest
+   vercel login
+   ```
+
+2. From the project directory, link the repository to a Vercel project:
+
+   ```bash
+   vercel link
+   ```
+
+3. Build and deploy the production bundle:
+
+   ```bash
+   npm ci
+   npm run lint
+   npm test
+   npm run build
+   vercel --prod
+   ```
+
+In the Vercel project settings, use `dist` as the output directory and Vite as
+the framework preset. The deployment does not require any application
+environment variables.
+
+### Deploy automatically with GitHub Actions
+
+Create a Vercel project if it does not exist, then add these repository secrets
+under **GitHub repository > Settings > Secrets and variables > Actions**:
+
+| Secret              | Value                                                            |
+| ------------------- | ---------------------------------------------------------------- |
+| `VERCEL_TOKEN`      | A personal access token created from the Vercel account settings |
+| `VERCEL_ORG_ID`     | The organization/team ID from the Vercel project settings        |
+| `VERCEL_PROJECT_ID` | The project ID from the Vercel project settings                  |
+
+Push a commit to the `master` branch or open the workflow in **Actions** and use
+**Run workflow**. The workflow will:
+
+1. Check out the repository.
+2. Install Node.js and locked npm dependencies.
+3. Run lint and unit/component tests.
+4. Pull the Vercel production configuration.
+5. Build the application.
+6. Deploy the prebuilt output to Vercel production.
